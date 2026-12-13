@@ -108,6 +108,12 @@
   "VHF / UHF": "VHF / UHF",
   "Velocity Factor": "Velocity Factor",
   "Verdict": "Verdict",
+  "Hollow brass shell with NO center pin inside (or leave PORT 1 bare).": "Hollow brass shell with NO center pin inside (or leave PORT 1 bare).",
+  "LOAD — Silver 50 Ω (Has Pin)": "LOAD — Silver 50 Ω (Has Pin)",
+  "Longer silver/steel terminator with a white insulator ring and gold pin.": "Longer silver/steel terminator with a white insulator ring and gold pin.",
+  "OPEN — Gold Cap (No Pin)": "OPEN — Gold Cap (No Pin)",
+  "SHORT — Gold Cap (Has Pin)": "SHORT — Gold Cap (Has Pin)",
+  "Short solid-backed brass cap with a bright gold center pin inside.": "Short solid-backed brass cap with a bright gold center pin inside.",
   "Z0": "Z0",
   "Z: %1": "Z: %1"
 }

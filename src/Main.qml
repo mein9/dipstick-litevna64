@@ -117,6 +117,154 @@ ApplicationWindow {
         }
     }
 
+    component CalStandardCard: Rectangle {
+        id: csc
+        property int kind: 0 // 0=OPEN, 1=SHORT, 2=LOAD
+        property bool active: false
+
+        color: active ? Qt.rgba(theme.accent.r, theme.accent.g, theme.accent.b, 0.10) : theme.background
+        border.color: active ? theme.accent : win.borderColor
+        border.width: active ? 2 : 1
+        radius: Math.max(4, win.cardRadius - 2)
+        implicitHeight: 112
+
+        RowLayout {
+            anchors.fill: parent
+            anchors.margins: 10
+            spacing: 12
+
+            Canvas {
+                id: partCanvas
+                Layout.preferredWidth: 168
+                Layout.fillHeight: true
+                property int partKind: csc.kind
+                onPartKindChanged: requestPaint()
+                Component.onCompleted: requestPaint()
+
+                onPaint: {
+                    var ctx = getContext("2d")
+                    ctx.reset()
+                    var cy = height / 2
+
+                    var goldHi = "#F8DA6C", gold = "#E0AE2A", goldDk = "#986E12"
+                    var silHi  = "#E8EEF4", sil  = "#B2BCC6", silDk  = "#6C7682"
+                    var cavity = "#10141C", ptfe = "#EBEBF0", pinCol = "#FFE878"
+
+                    function drawOct(cx, cy2, r, fill) {
+                        var d = r * 0.707
+                        ctx.beginPath()
+                        ctx.moveTo(cx - d, cy2 - r); ctx.lineTo(cx + d, cy2 - r)
+                        ctx.lineTo(cx + r, cy2 - d); ctx.lineTo(cx + r, cy2 + d)
+                        ctx.lineTo(cx + d, cy2 + r); ctx.lineTo(cx - d, cy2 + r)
+                        ctx.lineTo(cx - r, cy2 + d); ctx.lineTo(cx - r, cy2 - d)
+                        ctx.closePath()
+                        ctx.fillStyle = fill
+                        ctx.fill()
+                    }
+
+                    // Side view (left half)
+                    if (partKind === 0) {
+                        // OPEN: short hollow gold cap, no pin
+                        ctx.fillStyle = gold;   ctx.fillRect(14, cy - 13, 24, 26)
+                        ctx.fillStyle = goldHi; ctx.fillRect(14, cy - 13, 24, 5)
+                        ctx.fillStyle = goldDk; ctx.fillRect(14, cy + 8, 24, 5)
+                        ctx.fillStyle = cavity; ctx.fillRect(14, cy - 8, 16, 16)
+                        ctx.fillStyle = "#6C7682"; ctx.fillRect(17, cy - 0.5, 10, 1)
+                        ctx.fillStyle = gold;   ctx.fillRect(38, cy - 18, 20, 36)
+                        ctx.fillStyle = goldHi; ctx.fillRect(38, cy - 18, 20, 7)
+                        ctx.fillStyle = goldDk; ctx.fillRect(38, cy + 11, 20, 7)
+                        ctx.fillStyle = gold;   ctx.fillRect(58, cy - 12, 18, 24)
+                        ctx.fillStyle = goldHi; ctx.fillRect(58, cy - 12, 18, 5)
+                        ctx.fillStyle = goldDk; ctx.fillRect(58, cy + 7, 18, 5)
+                        ctx.fillStyle = cavity; ctx.fillRect(68, cy - 7, 8, 14)
+                        ctx.fillStyle = cavity; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"
+                        ctx.fillText("O", 48, cy)
+                    } else if (partKind === 1) {
+                        // SHORT: gold cap with solid center pin
+                        ctx.fillStyle = gold;   ctx.fillRect(14, cy - 13, 24, 26)
+                        ctx.fillStyle = goldHi; ctx.fillRect(14, cy - 13, 24, 5)
+                        ctx.fillStyle = goldDk; ctx.fillRect(14, cy + 8, 24, 5)
+                        ctx.fillStyle = cavity; ctx.fillRect(14, cy - 8, 15, 16)
+                        ctx.fillStyle = pinCol; ctx.fillRect(8, cy - 2, 22, 4)
+                        ctx.fillStyle = goldDk; ctx.fillRect(8, cy + 2, 22, 1)
+                        ctx.fillStyle = gold;   ctx.fillRect(38, cy - 18, 20, 36)
+                        ctx.fillStyle = goldHi; ctx.fillRect(38, cy - 18, 20, 7)
+                        ctx.fillStyle = goldDk; ctx.fillRect(38, cy + 11, 20, 7)
+                        ctx.fillStyle = gold;   ctx.fillRect(58, cy - 13, 20, 26)
+                        ctx.fillStyle = goldHi; ctx.fillRect(58, cy - 13, 20, 5)
+                        ctx.fillStyle = goldDk; ctx.fillRect(58, cy + 8, 20, 5)
+                        ctx.fillStyle = cavity; ctx.font = "bold 11px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"
+                        ctx.fillText("S", 48, cy)
+                    } else {
+                        // LOAD: longer silver 50 Ohm terminator with gold pin
+                        ctx.fillStyle = sil;    ctx.fillRect(10, cy - 12, 18, 24)
+                        ctx.fillStyle = silHi;  ctx.fillRect(10, cy - 12, 18, 4)
+                        ctx.fillStyle = silDk;  ctx.fillRect(10, cy + 8, 18, 4)
+                        ctx.fillStyle = cavity; ctx.fillRect(10, cy - 7, 12, 14)
+                        ctx.fillStyle = pinCol; ctx.fillRect(4, cy - 2, 18, 4)
+                        ctx.fillStyle = sil;    ctx.fillRect(28, cy - 17, 16, 34)
+                        ctx.fillStyle = silHi;  ctx.fillRect(28, cy - 17, 16, 6)
+                        ctx.fillStyle = silDk;  ctx.fillRect(28, cy + 11, 16, 6)
+                        ctx.fillStyle = sil;    ctx.fillRect(44, cy - 13, 44, 26)
+                        ctx.fillStyle = silHi;  ctx.fillRect(44, cy - 13, 44, 5)
+                        ctx.fillStyle = silDk;  ctx.fillRect(44, cy + 8, 44, 5)
+                        ctx.fillStyle = cavity; ctx.fillRect(50, cy - 8, 32, 16)
+                        ctx.fillStyle = silHi;  ctx.font = "bold 10px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"
+                        ctx.fillText("50\u03A9", 66, cy)
+                    }
+
+                    // End-on "look inside" view (right half)
+                    var ex = 132
+                    if (partKind === 0) {
+                        drawOct(ex, cy, 24, goldDk)
+                        drawOct(ex, cy, 22, gold)
+                        drawOct(ex, cy, 15, goldHi)
+                        drawOct(ex, cy, 13, cavity)
+                    } else if (partKind === 1) {
+                        drawOct(ex, cy, 24, goldDk)
+                        drawOct(ex, cy, 22, gold)
+                        drawOct(ex, cy, 15, goldHi)
+                        drawOct(ex, cy, 13, cavity)
+                        drawOct(ex, cy, 6, goldDk)
+                        drawOct(ex, cy, 4.5, pinCol)
+                    } else {
+                        drawOct(ex, cy, 24, silDk)
+                        drawOct(ex, cy, 22, sil)
+                        drawOct(ex, cy, 15, ptfe)
+                        drawOct(ex, cy, 6, goldDk)
+                        drawOct(ex, cy, 4.5, pinCol)
+                    }
+                }
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 3
+
+                Label {
+                    Layout.fillWidth: true
+                    text: csc.kind === 0 ? qsTr("OPEN — Gold Cap (No Pin)")
+                        : csc.kind === 1 ? qsTr("SHORT — Gold Cap (Has Pin)")
+                        : qsTr("LOAD — Silver 50 \u03A9 (Has Pin)")
+                    font.pixelSize: 13
+                    font.bold: true
+                    color: csc.active ? theme.accent : theme.foreground
+                    elide: Text.ElideRight
+                }
+
+                Label {
+                    Layout.fillWidth: true
+                    text: csc.kind === 0 ? qsTr("Hollow brass shell with NO center pin inside (or leave PORT 1 bare).")
+                        : csc.kind === 1 ? qsTr("Short solid-backed brass cap with a bright gold center pin inside.")
+                        : qsTr("Longer silver/steel terminator with a white insulator ring and gold pin.")
+                    font.pixelSize: 11
+                    color: win.mutedColor
+                    wrapMode: Text.Wrap
+                }
+            }
+        }
+    }
+
     component MetricCard: Rectangle {
         id: mcard
         property string label: ""
@@ -2145,6 +2293,24 @@ ApplicationWindow {
                                                         color: backend.calStep === 4 ? win.goodColor : theme.foreground
                                                     }
                                                 }
+                                            }
+
+                                            // Calibration Standard Visual Picture
+                                            CalStandardCard {
+                                                visible: backend.calStep >= 1 && backend.calStep <= 3
+                                                Layout.fillWidth: true
+                                                kind: Math.max(0, Math.min(2, backend.calStep - 1))
+                                                active: true
+                                            }
+
+                                            ColumnLayout {
+                                                visible: backend.calStep === 0 || backend.calStep === 4
+                                                Layout.fillWidth: true
+                                                spacing: 8
+
+                                                CalStandardCard { Layout.fillWidth: true; kind: 0; active: false; implicitHeight: 84 }
+                                                CalStandardCard { Layout.fillWidth: true; kind: 1; active: false; implicitHeight: 84 }
+                                                CalStandardCard { Layout.fillWidth: true; kind: 2; active: false; implicitHeight: 84 }
                                             }
 
                                             Label {

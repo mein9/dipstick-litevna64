@@ -108,6 +108,12 @@
   "VHF / UHF": "VHF / UHF",
   "Velocity Factor": "Hastighedsfaktor",
   "Verdict": "Dom",
+  "Hollow brass shell with NO center pin inside (or leave PORT 1 bare).": "Hul messinghætte UDEN centerstift indeni (eller lad PORT 1 være tom).",
+  "LOAD — Silver 50 Ω (Has Pin)": "LOAD — Sølv 50 Ω (Med stift)",
+  "Longer silver/steel terminator with a white insulator ring and gold pin.": "Længere sølv-/stålterminator med hvid isolatorring og guldstift.",
+  "OPEN — Gold Cap (No Pin)": "OPEN — Guldhætte (Ingen stift)",
+  "SHORT — Gold Cap (Has Pin)": "SHORT — Guldhætte (Med stift)",
+  "Short solid-backed brass cap with a bright gold center pin inside.": "Kort lukket messinghætte med blank guld-centerstift indeni.",
   "Z0": "Z0",
   "Z: %1": "Z: %1"
 }
