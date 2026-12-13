@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1D2536"/>
+      <stop offset="100%" stop-color="#0F141E"/>
+    </linearGradient>
+    <linearGradient id="curveGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.02"/>
+    </linearGradient>
+    <radialGradient id="dipGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded square badge -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)" stroke="#313E57" stroke-width="3"/>
+
+  <!-- Subtle vertical center frequency guide -->
+  <line x1="64" y1="22" x2="64" y2="106" stroke="#64748B" stroke-opacity="0.28" stroke-width="2.5" stroke-dasharray="5 5"/>
+
+  <!-- Horizontal SWR match reference line -->
+  <line x1="18" y1="90" x2="110" y2="90" stroke="#34D399" stroke-opacity="0.48" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 6"/>
+
+  <!-- Subtle luminous area under SWR dip curve -->
+  <path d="M 20 38 C 36 38, 45 46, 52 68 C 56 81, 60 90, 64 90 C 68 90, 72 81, 76 68 C 83 46, 92 38, 108 38 L 108 106 L 20 106 Z"
+        fill="url(#fillGrad)"/>
+
+  <!-- Bold stylized RF SWR resonance dip curve -->
+  <path d="M 20 38 C 36 38, 45 46, 52 68 C 56 81, 60 90, 64 90 C 68 90, 72 81, 76 68 C 83 46, 92 38, 108 38"
+        fill="none" stroke="url(#curveGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Resonance dip glow & marker -->
+  <circle cx="64" cy="90" r="19" fill="url(#dipGlow)"/>
+  <circle cx="64" cy="90" r="9.5" fill="#34D399" stroke="#0F141E" stroke-width="3.5"/>
+  <circle cx="64" cy="90" r="3" fill="#ECFEFF"/>
+</svg>

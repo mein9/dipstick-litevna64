@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=DipStick
+Comment=LiteVNA 64 desktop antenna analyzer and RF toolkit
+Comment[da]=LiteVNA 64 antenneanalysator og RF-værktøj til skrivebordet
+Exec=dipstick %f
+Icon=dipstick
+Terminal=false
+Categories=Utility;HamRadio;Science;
+StartupWMClass=dipstick
