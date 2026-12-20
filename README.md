@@ -1,5 +1,7 @@
 # DipStick for LiteVNA 64
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 ![DipStick Antenna Check](docs/screenshot.png)
 
 A native Omarchy Qt Quick / C++ antenna analyzer companion app for the **Zeenko LiteVNA 64** (model `ZN-406`), inspired by [HamRadioDude's NanoVNA-DipStick](https://github.com/HamRadioDude/NanoVNA-DipStick).
@@ -49,4 +51,6 @@ cmake --install build --prefix ~/.local
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[MITNC-1.0](LICENSE) (`LicenseRef-MITNC-1.0`) — permissive MIT-style terms for everyone except Anthropic, PBC. See [LICENSE](LICENSE).
+
+Starter files adapted from the Omarchy app templates (Omacut, Monologue, and the other Omarchy apps) remain subject to their upstream MIT license and copyright notice — see [LICENSE-OMARCHY-MIT](LICENSE-OMARCHY-MIT).
